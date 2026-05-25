@@ -198,6 +198,31 @@ public class GameManager {
         return false;
     }
 
+    public boolean destrozaTarea(String nombreJugador, String nombreTarea) {
+
+        Jugador jugador = mapJugadores.get(nombreJugador);
+        if (jugador == null || nombreTarea == null || nombreTarea.isEmpty()) {
+            return false;
+        }
+
+        List<Tarea> listaTareas = mapSalasListaTareas.get(jugador.getSala());
+
+        if (listaTareas == null || listaTareas.isEmpty()) {
+            return false;
+        }
+
+        for (Tarea tarea : listaTareas) {
+            if (tarea.getNombre().equalsIgnoreCase(nombreTarea)) {
+                if (tarea.isFunciona()) {
+                    tarea.setFunciona(false);
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
     public boolean alert() {
         if(estadoJuego != EstadoJuego.JUGANDO){
             return false;

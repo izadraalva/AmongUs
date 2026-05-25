@@ -123,18 +123,21 @@ public class TxatClientHandler extends Thread {
 
     private void sendCommandsList() {
         // TODO sendCommandsList
-        
-        out.println("Los comandos existentes son: ");
-        out.println("1 - KILL -- Sirve para matar a un jugador si eres impostor");
-        out.println("2 - MOVE -- Sirve para moverte a una sala adyacente");
-        out.println("3 - MAPA -- Sirve para ver el mapa");
-        out.println("4 - PWD -- Sirve para conocer tu ubicación actual");
-        out.println("5 - ALERT -- Sirve para invocar una reunión");
-        out.println("6 - VOTE -- Sirve para votar a un jugador en medio de una reunión");
-        out.println("7 - ALIVE -- Sirve para ver que jugadores siguen vivos");
-        out.println("8 - FIX -- Sirve para arreglar una tarea");
-        out.println("9 - DESTROY -- Sirve para estropear unaa tarea");
-        out.println("10 - READY -- Sirve para indicar que ya estás listo para empezar la partida");
+
+        out.println("===== LOS COMANDOS DISPONIBLES SON ===== ");
+        out.println();
+        out.println("1 - /KILL -- Sirve para matar a un jugador si eres impostor");
+        out.println("2 - /MOVE -- Sirve para moverte a una sala adyacente");
+        out.println("3 - /MAPA -- Sirve para ver el mapa");
+        out.println("4 - /PWD -- Sirve para conocer tu ubicación actual");
+        out.println("5 - /ALERT -- Sirve para invocar una reunión");
+        out.println("6 - /VOTE -- Sirve para votar a un jugador en medio de una reunión");
+        out.println("7 - /ALIVE -- Sirve para ver que jugadores siguen vivos");
+        out.println("8 - /FIX -- Sirve para arreglar una tarea");
+        out.println("9 - /DESTROY -- Sirve para estropear una tarea");
+        out.println("10 - /READY -- Sirve para indicar que ya estás listo para empezar la partida");
+
+
 
     }
 
@@ -152,6 +155,14 @@ public class TxatClientHandler extends Thread {
     }
 
     private void destrozaTarea(String nombreTarea) {
+
+        boolean exito = GameManager.getInstance().destrozaTarea(clientName, nombreTarea);
+        if(exito){
+            out.println("HAS ESTROPEADO ["+nombreTarea+"]");
+        } else {
+            out.println("NO SE HA PODIDO ESTROPEAR ["+nombreTarea+"]");
+        }
+
         // TODO destrozaTarea
     }
 
